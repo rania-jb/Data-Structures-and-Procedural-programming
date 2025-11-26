@@ -1,0 +1,107 @@
+/*1) Procédure dot_product (calcule le produit scalaire dans ps)
+   Cette procédure reçoit deux vecteurs v1 et v2, ainsi que leur taille n,
+   puis calcule le produit scalaire et le stocke dans ps */
+PROCEDURE dot_product(v1 : array_of REAL;
+                      v2 : array_of REAL;
+                      n  : INTEGER;
+                      ps : REAL)
+VAR
+    i : INTEGER
+BEGIN
+    ps := 0                          /* initialiser le produit scalaire à 0 */
+    FOR i FROM 0 TO n-1 DO           /* parcourir chaque position des vecteurs */
+        ps := ps + v1[i] * v2[i]     /* ajouter le produit des éléments correspondants */
+    END_FOR
+END
+
+
+/* 2) Algorithme qui vérifie si n couples de vecteurs sont orthogonaux
+   Deux vecteurs sont orthogonaux si leur produit scalaire = 0 */
+ALGORITHM CheckOrthogonality
+VAR
+    n, size, i, j : INTEGER          /* n = nombre de couples, size = dimension des vecteurs */
+    v1, v2 : array_of REAL           /* déclaration des deux vecteurs */
+    ps : REAL                        /* variable pour stocker le produit scalaire */
+BEGIN
+    READ(n)                           /* lire combien de couples de vecteurs traiter */
+    READ(size)                        /* lire la taille des vecteurs */
+
+    FOR i FROM 1 TO n DO              /* répéter pour chaque couple */
+
+        /* Lecture du premier vecteur */
+        FOR j FROM 0 TO size-1 DO
+            READ(v1[j])
+        END_FOR
+
+        /* Lecture du deuxième vecteur */
+        FOR j FROM 0 TO size-1 DO
+            READ(v2[j])
+        END_FOR
+
+        /* Appel de la procédure pour calculer le produit scalaire */
+        dot_product(v1, v2, size, ps)
+
+        /* Vérification de l'orthogonalité */
+        IF ps = 0 THEN
+            WRITE("Orthogonal")       /* produit scalaire nul → vecteurs orthogonaux */
+        ELSE
+            WRITE("Not orthogonal")   /* produit scalaire non nul → non orthogonaux */
+        END_IF
+
+    END_FOR
+END
+
+
+/*3) Version modifiée si dot_product est une fonction
+   Cette fonction calcule et retourne directement le produit scalaire */
+FUNCTION dot_product(v1 : array_of REAL;
+                     v2 : array_of REAL;
+                     n  : INTEGER) : REAL
+VAR
+    i : INTEGER
+    ps : REAL
+BEGIN
+    ps := 0                          /* initialiser le résultat */
+
+    FOR i FROM 0 TO n-1 DO           /* calcul du produit scalaire */
+        ps := ps + v1[i] * v2[i]
+    END_FOR
+
+    RETURN ps                         /* retourner le résultat */
+END
+
+
+/* Algorithme utilisant la version fonction de dot_product */
+ALGORITHM CheckOrthogonality_FunctionVersion
+VAR
+    n, size, i, j : INTEGER
+    v1, v2 : array_of REAL
+    ps : REAL
+BEGIN
+    READ(n)                           /* lire le nombre de couples */
+    READ(size)                        /* lire la taille des vecteurs */
+
+    FOR i FROM 1 TO n DO
+
+        /* Lire le vecteur v1 */
+        FOR j FROM 0 TO size-1 DO
+            READ(v1[j])
+        END_FOR
+
+        /* Lire le vecteur v2 */
+        FOR j FROM 0 TO size-1 DO
+            READ(v2[j])
+        END_FOR
+
+        /* Appel de la fonction : retourne directement le produit scalaire */
+        ps := dot_product(v1, v2, size)
+
+        /* Vérifier si les vecteurs sont orthogonaux */
+        IF ps = 0 THEN
+            WRITE("Orthogonal")
+        ELSE
+            WRITE("Not orthogonal")
+        END_IF
+
+    END_FOR
+END
