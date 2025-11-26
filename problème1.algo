@@ -1,0 +1,45 @@
+ALGORITHM sumDistinct
+VAR
+    sum, i, j : INTEGER              /* sum = somme finale, i et j = indices pour les boucles */
+    T1, T2 : array_of INTEGER        /* deux tableaux d'entiers */
+    isdistinct : BOOLEAN             /* indicateur pour vérifier si un élément est distinct */
+BEGIN
+    sum := 0                         /* initialiser la somme à 0 */
+
+    /* --- 1) Vérifier les éléments de T1 --- */
+    FOR i FROM 0 TO T1.length - 1 DO     /* parcourir chaque élément de T1 */
+        
+        isdistinct := TRUE               /* on suppose qu'il est distinct */
+
+        FOR j FROM 0 TO T2.length - 1 DO /* comparer T1[i] avec tous les éléments de T2 */
+            IF T1[i] = T2[j] THEN        /* si l’élément existe aussi dans T2 */
+                isdistinct := FALSE      /* alors ce n'est pas un élément distinct */
+                BREAK                    /* arrêter la recherche */
+            END_IF
+        END_FOR
+
+        IF isdistinct THEN               /* si l’élément est vraiment distinct */
+            sum := sum + T1[i]           /* l’ajouter à la somme */
+        END_IF
+    END_FOR
+
+
+    /* --- 2) Vérifier les éléments de T2 --- */
+    FOR i FROM 0 TO T2.length - 1 DO     /* parcourir chaque élément de T2 */
+
+        isdistinct := TRUE               /* on suppose qu'il est distinct */
+
+        FOR j FROM 0 TO T1.length - 1 DO /* comparer T2[i] avec tous les éléments de T1 */
+            IF T2[i] = T1[j] THEN        /* si l’élément existe dans T1 */
+                isdistinct := FALSE      /* alors il n'est pas distinct */
+                BREAK                    /* arrêter la recherche */
+            END_IF
+        END_FOR
+
+        IF isdistinct THEN               /* si l’élément n’existe pas dans T1 */
+            sum := sum + T2[i]           /* on l'ajoute à la somme */
+        END_IF
+    END_FOR
+
+    WRITE(sum)                           /* afficher le résultat final */
+END
